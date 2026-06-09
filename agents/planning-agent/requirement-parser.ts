@@ -9,25 +9,42 @@ export class RequirementParser {
 
  const steps: TestStep[] = lines.map((line, index) => {
   let action = "manual";
+  let target = line;
+  let value = "";
 
   if (line.toLowerCase().startsWith("enter")) {
     action = "type";
-  } else if (line.toLowerCase().startsWith("click")) {
+    
+
+    const cleaned = line.replace(/^enter\s+/i, "");
+
+    if (cleaned.includes("=")) {
+        const parts = cleaned.split("=");
+
+        target = parts[0].trim();
+        value = parts[1].trim();
+    }
+} else if (line.toLowerCase().startsWith("click")) {
+    
     action = "click";
+    target = line.replace(/^click\s+/i, "").trim();
   } else if (line.toLowerCase().startsWith("verify")) {
     action = "verify";
+    target = line.replace(/^verify\s+/i, "").trim();
   } else if (line.toLowerCase().startsWith("open")) {
     action = "navigate";
+    target = line.replace(/^open\s+/i, "").trim();
   }
 
   return {
     stepNumber: index + 1,
     action,
-    target: line,
+    target,
+    value,
     status: "pending",
   };
 });
-console.log(steps);
+
 
 return steps;
 }

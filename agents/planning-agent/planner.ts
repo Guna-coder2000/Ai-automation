@@ -9,6 +9,10 @@ export class Planner {
   createPlan(requirement: string): TestPlan {
     const steps = this.parser.parse(requirement);
 
-    return this.builder.build("Generated Test", steps);
+    const testName = steps.length
+  ? `${steps[0].action.toUpperCase()} Test`
+  : "Generated Test";
+
+return this.builder.build(testName, steps);
   }
 }
