@@ -5,6 +5,8 @@ export class PlanBuilder {
     return {
       testName,
       description: "",
+      version: "1.0",
+      createdBy: "PlanningAgent",
       steps,
     };
   }
